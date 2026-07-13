@@ -4,8 +4,10 @@
 
 AttendEase is a centralized attendance management system for colleges, where access to data is strictly controlled by academic role. Lecturers see only their assigned subjects and sections, HODs get a full department view, and the Dean has institution-wide visibility.
 
-![AttendEase Login](screenshots/login.png)
-![AttendEase Dashboard](screenshots/dashboard.png)
+![AttendEase Login](<img width="1873" height="897" alt="Screenshot 2026-07-13 143031" src="https://github.com/user-attachments/assets/4190b822-361b-419a-9a57-7277965948b3" />
+/login.png)
+![AttendEase Dashboard](<img width="1886" height="910" alt="Screenshot 2026-07-13 143215" src="https://github.com/user-attachments/assets/2a84e82d-72c7-4f8e-ac05-47072b44e6bc" />
+/dashboard.png)
 
 ---
 
