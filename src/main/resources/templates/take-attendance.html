@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Take Attendance - AttendEase</title>
+    <link rel="stylesheet" th:href="@{/css/theme.css}">
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+</head>
+<body>
+<div class="app-layout">
+    <aside class="sidebar">
+        <div class="logo">AttendEase</div>
+        <nav>
+            <a th:href="@{/lecturer/dashboard}">Dashboard</a>
+            <a th:href="@{/logout}">Logout</a>
+        </nav>
+    </aside>
+
+    <div class="main-content">
+        <div class="topbar">
+            <h2 th:text="${assignment.subject.subjectName} + ' | Section ' + ${assignment.section.sectionName}">Subject | Section</h2>
+        </div>
+
+        <div class="content">
+            <div class="panel">
+                <div class="search-bar">
+                    <input type="text" id="studentSearch" placeholder="Search student by name or USN...">
+                </div>
+
+                <input type="hidden" id="assignmentId" th:value="${assignment.assignmentId}">
+                <input type="date" id="attendanceDate" th:value="${today}" style="max-width:200px;margin-bottom:16px;">
+
+                <table id="studentTable">
+                    <thead>
+                    <tr>
+                        <th>USN</th>
+                        <th>Name</th>
+                        <th>Status</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="s : ${students}" th:data-name="${s.name}" th:data-usn="${s.usn}">
+                        <td th:text="${s.usn}">USN</td>
+                        <td th:text="${s.name}">Name</td>
+                        <td>
+                            <div class="status-toggle">
+                                <label>
+                                    <input type="radio" th:name="'status_' + ${s.studentId}" value="PRESENT" checked>
+                                    Present
+                                </label>
+                                <label>
+                                    <input type="radio" th:name="'status_' + ${s.studentId}" value="ABSENT">
+                                    Absent
+                                </label>
+                            </div>
+                        </td>
+                        <input type="hidden" class="student-id" th:value="${s.studentId}">
+                        <input type="hidden" class="student-name" th:value="${s.name}">
+                        <input type="hidden" class="student-usn" th:value="${s.usn}">
+                    </tr>
+                    </tbody>
+                </table>
+
+                <div class="counter-row">
+                    <span class="present">Present: <span id="presentCount">0</span></span>
+                    <span class="absent">Absent: <span id="absentCount">0</span></span>
+                </div>
+
+                <button class="btn" id="submitBtn">SUBMIT ATTENDANCE</button>
+                <p id="submitMsg" style="margin-top:12px;font-size:13px;"></p>
+            </div>
+        </div>
+    </div>
+</div>
+<script th:src="@{/js/attendance.js}"></script>
+</body>
+</html>

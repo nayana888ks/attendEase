@@ -1,0 +1,7 @@
+package com.attendance.repository;
+
+import com.attendance.model.Department;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface DepartmentRepository extends JpaRepository<Department, Long> {
+}

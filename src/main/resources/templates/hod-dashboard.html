@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>HOD Dashboard - AttendEase</title>
+    <link rel="stylesheet" th:href="@{/css/theme.css}">
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+</head>
+<body>
+<div class="app-layout">
+    <aside class="sidebar">
+        <div class="logo">AttendEase</div>
+        <nav>
+            <a href="#" class="active">Dashboard</a>
+            <a th:href="@{/logout}">Logout</a>
+        </nav>
+    </aside>
+
+    <div class="main-content">
+        <div class="topbar">
+            <h2 th:text="${department.departmentName} + ' Department'">Department</h2>
+        </div>
+
+        <div class="content">
+            <div class="error-msg" th:if="${param.error}" th:text="${param.error}"></div>
+            <div style="background:#e3f7ec;color:#1e8f5e;padding:10px 12px;border-radius:8px;font-size:13px;margin-bottom:16px;" th:if="${param.success}">Added successfully!</div>
+
+            <div class="cards-row">
+                <div class="summary-card">
+                    <div class="value" th:text="${totalStudents}">0</div>
+                    <div class="label">Total Students</div>
+                </div>
+                <div class="summary-card">
+                    <div class="value" th:text="${#lists.size(lecturers)}">0</div>
+                    <div class="label">Lecturers</div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Lecturers</h3>
+                <table>
+                    <thead>
+                    <tr><th>Name</th></tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="l : ${lecturers}">
+                        <td th:text="${l.name}">Lecturer Name</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="panel">
+                <h3>Search Student</h3>
+                <form class="search-bar" th:action="@{/hod/students/search}" method="get">
+                    <input type="text" name="usn" placeholder="Enter USN...">
+                    <button class="btn" type="submit">SEARCH</button>
+                </form>
+            </div>
+
+            <div class="panel">
+                <h3>Unlock Attendance Session</h3>
+                <div class="search-bar">
+                    <input type="text" id="sessionIdInput" placeholder="Session ID">
+                    <button class="btn btn-outline" id="unlockBtn">UNLOCK</button>
+                </div>
+                <p id="unlockMsg" style="font-size:13px;"></p>
+            </div>
+
+            <div class="panel">
+                <h3>Add Student</h3>
+                <form th:action="@{/hod/students/add}" method="post">
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:600px;margin-bottom:12px;">
+                        <div>
+                            <label style="font-size:13px;font-weight:600;display:block;margin-bottom:6px;">Name</label>
+                            <input type="text" name="name" required>
+                        </div>
+                        <div>
+                            <label style="font-size:13px;font-weight:600;display:block;margin-bottom:6px;">USN</label>
+                            <input type="text" name="usn" required>
+                        </div>
+                        <div>
+                            <label style="font-size:13px;font-weight:600;display:block;margin-bottom:6px;">Semester</label>
+                            <input type="text" name="semester" required>
+                        </div>
+                        <div>
+                            <label style="font-size:13px;font-weight:600;display:block;margin-bottom:6px;">Section</label>
+                            <select name="sectionId" required style="width:100%;padding:10px;border:1px solid #dbe2ea;border-radius:8px;">
+                                <option th:each="s : ${sections}" th:value="${s.sectionId}" th:text="'Section ' + ${s.sectionName}"></option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn" type="submit">ADD STUDENT</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<script th:src="@{/js/search.js}"></script>
+</body>
+</html>

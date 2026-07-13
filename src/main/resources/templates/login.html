@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>AttendEase - Login</title>
+    <link rel="stylesheet" th:href="@{/css/theme.css}">
+</head>
+<body>
+<div class="login-v3-wrapper">
+    <div class="big-brand">
+        <div class="brand-name">AttendEase</div>
+        <div class="brand-sub">Role-based college attendance management</div>
+    </div>
+
+    <div class="role-cards-row">
+        <div class="role-card selected" id="card-lecturer" onclick="selectRole('lecturer')">
+            <div class="role-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.42A12.1 12.1 0 0121 12.5V17"/><path d="M6 12v5c0 1 3 3 6 3s6-2 6-3v-5"/></svg>
+            </div>
+            <div class="role-name">Lecturer</div>
+            <div class="role-desc">Manage your classes & attendance</div>
+        </div>
+
+        <div class="role-card" id="card-hod" onclick="selectRole('hod')">
+            <div class="role-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+            </div>
+            <div class="role-name">HOD</div>
+            <div class="role-desc">Oversee your department</div>
+        </div>
+
+        <div class="role-card" id="card-dean" onclick="selectRole('dean')">
+            <div class="role-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 21h18M5 21V7l8-4 8 4v14M9 9h1M9 13h1M9 17h1M14 9h1M14 13h1M14 17h1"/></svg>
+            </div>
+            <div class="role-name">Dean</div>
+            <div class="role-desc">Institution-wide overview</div>
+        </div>
+    </div>
+
+    <div class="login-v3-card">
+        <span class="selected-role-tag" id="roleTag">LECTURER LOGIN</span>
+
+        <div class="error-msg" th:if="${param.error}">
+            Invalid email or password.
+        </div>
+        <div class="error-msg" style="background:#e3f7ec;color:#1e8f5e;" th:if="${param.logout}">
+            You have been logged out.
+        </div>
+
+        <form th:action="@{/login}" method="post">
+            <div class="field">
+                <label for="email">Email</label>
+                <div class="field-with-icon">
+                    <span class="field-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 6 10-6"/></svg>
+                    </span>
+                    <input type="email" id="email" name="email" required autofocus>
+                </div>
+            </div>
+            <div class="field">
+                <label for="password">Password</label>
+                <div class="field-with-icon">
+                    <span class="field-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+                    </span>
+                    <input type="password" id="password" name="password" required>
+                </div>
+            </div>
+            <button type="submit" class="btn">LOGIN</button>
+        </form>
+    </div>
+
+    <div class="mini-features">
+        <div class="mini-feature">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+            Role-based access
+        </div>
+        <div class="mini-feature">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            Real-time tracking
+        </div>
+        <div class="mini-feature">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+            24-hr lock safety
+        </div>
+    </div>
+</div>
+
+<script>
+    function selectRole(role) {
+        document.querySelectorAll('.role-card').forEach(c => c.classList.remove('selected'));
+        document.getElementById('card-' + role).classList.add('selected');
+        document.getElementById('roleTag').textContent = role.toUpperCase() + ' LOGIN';
+        // Purely visual guide — the account's actual role (from the database) still determines the dashboard shown after login.
+    }
+</script>
+</body>
+</html>
